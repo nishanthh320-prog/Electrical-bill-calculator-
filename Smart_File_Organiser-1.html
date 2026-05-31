@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart File Organiser</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f4f4f4;margin:0;padding:20px}
+.container{max-width:800px;margin:auto;background:#fff;padding:20px;border-radius:10px;box-shadow:0 0 10px rgba(0,0,0,.1)}
+h1{text-align:center}
+textarea{width:100%;height:150px;padding:10px}
+button{margin-top:15px;padding:12px 20px;background:#007bff;color:#fff;border:none;border-radius:5px;cursor:pointer}
+.section{margin-top:20px;padding:10px;background:#f9f9f9;border-radius:5px}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>📂 Smart File Organiser</h1>
+<p>Enter file names (one per line):</p>
+<textarea id="fileInput"></textarea><br>
+<button onclick="organizeFiles()">Organize Files</button>
+<div id="output"></div>
+</div>
+
+<script>
+function getFileType(fileName){
+ let ext=fileName.split('.').pop().toLowerCase();
+ if(["jpg","jpeg","png","gif"].includes(ext)) return "Images";
+ if(["pdf","doc","docx","txt"].includes(ext)) return "Documents";
+ if(["mp4","mkv","avi"].includes(ext)) return "Videos";
+ if(["mp3","wav"].includes(ext)) return "Music";
+ return "Others";
+}
+
+function organizeFiles(){
+ let files=document.getElementById("fileInput").value.split("\n").filter(f=>f.trim()!="");
+ let categories={Images:[],Documents:[],Videos:[],Music:[],Others:[]};
+
+ files.forEach(file=>{
+   let type=getFileType(file.trim());
+   categories[type].push(file.trim());
+ });
+
+ let result="";
+ for(let category in categories){
+   result+=`<div class="section"><h3>${category}</h3><ul>${
+   categories[category].map(file=>`<li>${file}</li>`).join("")
+   }</ul></div>`;
+ }
+ document.getElementById("output").innerHTML=result;
+}
+</script>
+</body>
+</html>
